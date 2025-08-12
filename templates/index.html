@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}WanderWave{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'style.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+  <header class="header">
+    <div class="logo">WanderWave</div>
+    <nav class="nav">
+      <a href="{% url 'destination' %}">Destinations</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a href="{% url 'auth_combined' %}">Get Started</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline class="hero-bg-video">
+      <source src="{% static '/media/videos/ocean_hd.mp4' %}" type="video/mp4" preload="auto">
+      Your browser does not support the video tag.
+    </video>
+    <div class="hero-content">
+    <!-- Your hero text/buttons here -->
+    </div>
+       <div class="hero-content">
+         <h1>Explore the World with Us</h1>
+         <p>Adventure awaits in every corner. Start your journey today.</p>
+         <a href="{% url 'destination' %}" class="btn">Discover Destinations</a>
+       </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2025 WanderWave. All rights reserved.</p>
+  </footer>
+
+{% endblock %} 

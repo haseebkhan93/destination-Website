@@ -1,0 +1,14 @@
+# Environment
+.env
+
+# Python
+*.pyc
+__pycache__/
+
+# SQLite database
+db.sqlite3
+
+# IDE settings
+.vscode/
+
+

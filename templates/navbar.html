@@ -1,0 +1,32 @@
+<!-- Navbar -->
+<header class="header">
+  <h1 class="logo">Wander<span>Wave</span></h1>
+
+  <button class="hamburger" onclick="toggleNavbar()">☰</button> <!-- hamburger -->
+
+  <nav class="navbar" id="mobileNav">
+    <ul>
+      <li><a href="/">Home</a></li>
+
+      {% if request.path != '/destination/' %}
+      <li><a href="/destination/">Destinations</a></li>
+      {% endif %}
+
+      {% if request.path != '/contact/' %}
+      <li><a href="/contact/">Contact</a></li>
+      {% endif %}
+
+      {% if user.is_authenticated %}
+      <li><a href="{% url 'logout_user' %}">logout</a></li>
+      {% else %}
+      <li><a href="{% url 'auth_combined' %}?form=login">Login</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+</header>
+<script>
+  function toggleNavbar() {
+    document.getElementById('mobileNav').classList.toggle('show');
+  }
+</script>
+

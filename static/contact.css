@@ -1,0 +1,138 @@
+/* Full screen video background */
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+}
+
+.video-background video {
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7);
+}
+
+/* Overlay for content above video */
+.overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Split screen container */
+.split-container {
+    display: flex;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.0); /* transparent for now */
+}
+
+/* Left: Form */
+.left-side {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.form-card {
+    background: rgba(0, 0, 0, 0.4);  /* darker transparent background */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff; /* Make all text inside white */
+}
+
+/* Ensure form labels are white */
+.form-card label {
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 4px;
+    display: block;
+}
+
+/* Make heading visible */
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+/* Input and textarea adjustments */
+.form-card input,
+.form-card textarea {
+    background: rgba(255, 255, 255, 0.9);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    width: 100%;
+    font-size: 15px;
+}
+
+.form-card input::placeholder,
+.form-card textarea::placeholder {
+    color: #555;
+}
+.form-card p{
+    color: grey;
+    
+}
+
+
+.btn-submit {
+    background: #007BFF;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background: #0056b3;
+}
+
+/* Right: Typing Animation */
+.right-side {
+    flex: 1;
+    padding: 40px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column;
+    }
+
+    .right-side {
+        font-size: 1.5rem;
+        padding: 20px;
+    }
+}

@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth</title>
+  <link rel="stylesheet" href="{% static 'register_user.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+
+</head>
+<body>
+  <div class="register-page">
+    <div class="left-image">
+      <img src="{% static 'media/img/register_page.jpg' %}" alt="Register Background">
+    </div>
+
+    <div class="right-form">
+      {% if msg %}
+        <p style="color: red;">{{ msg }}</p>
+      {% endif %}
+
+      <!-- REGISTER FORM -->
+      <div id="register-form">
+        <h2>Register</h2>
+        <form method="POST">
+          {% csrf_token %}
+          <label for="{{ register_form.username.id_for_label }}">Username</label>
+          {{ register_form.username }}
+
+          <label for="{{ register_form.email.id_for_label }}">Email</label>
+          {{ register_form.email }}
+
+          <label for="{{ register_form.password1.id_for_label }}">Password</label>
+          {{ register_form.password1 }}
+
+          <label for="{{ register_form.password2.id_for_label }}">Confirm Password</label>
+          {{ register_form.password2 }}
+
+          <button type="submit" name="register">Register</button>
+        </form>
+
+        <p class="login-link">
+          Already have an account? <a href="javascript:void(0);" onclick="showLogin()">Login here</a>.
+        </p>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form" style="display: none;">
+        <h2>Login</h2>
+        <form method="POST">
+          {% csrf_token %}
+          {{ login_form.as_p }}
+          <button type="submit" name="login">Login</button>
+        </form>
+
+        <p class="login-link">
+          Don't have an account? <a href="javascript:void(0);" onclick="showRegister()">Register here</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showLogin() {
+      document.getElementById("register-form").style.display = "none";
+      document.getElementById("login-form").style.display = "block";
+    }
+
+    function showRegister() {
+      document.getElementById("login-form").style.display = "none";
+      document.getElementById("register-form").style.display = "block";
+    }
+
+    window.onload = function () {
+      const params = new URLSearchParams(window.location.search);
+      const formType = params.get("form");
+      if (formType === "login") {
+        showLogin();
+      } else {
+        showRegister(); // default view
+      }
+    };
+    if (window.location.search.includes('?next=')) {
+        window.history.replaceState(null, '', window.location.pathname);
+    }
+  
+  </script>
+</body>
+</html>

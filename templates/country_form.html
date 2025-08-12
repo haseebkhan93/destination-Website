@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Destinations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'navbar.css' %}" />
+<link rel="stylesheet" href="{% static 'country_form.css' %}" />
+{% endblock %}
+
+
+{% block content %}
+
+  {% include "navbar.html" %}
+   <br>
+  <div class="container">
+    <div class="shadow p-4 mb-5 bg-body rounded"> 
+      <h1>Add New Destination</h1>
+      <p>Please fill out the form below to add a new destination.</p>
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger" role="alert">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+        {% if success %}
+            <div class="alert alert-success" role="alert">
+                Destination added successfully!
+            </div>
+      {% endif %}    
+
+      {% if form.errors %}
+            <div class="alert alert-danger" role="alert">
+                Please correct the errors below.
+            </div>
+      {% endif %}
+
+        <form method='POST'>
+          {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 WanderWave. All rights reserved.</p>
+  </footer>
+
+{% endblock %}

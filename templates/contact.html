@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Destinations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'contact.css' %}" />
+<link rel="stylesheet" href="{% static 'navbar.css' %}" />
+{% endblock %}
+
+{% block content %}
+    {% include "navbar.html" %}
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="{% static '/media/videos/ocean_bw.mp4' %}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="overlay">
+            <div class="split-container">
+            
+                <!-- Left: Form -->
+                <div class="left-side">
+                    <div class="form-card">
+                        <h2>Share Your Experience</h2>
+                        <form method="POST">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit" class="btn-submit">Send</button>
+                            <p><small>*Send email to the author</small></p>
+                        </form>
+                    </div>
+                </div>
+            
+                <!-- Right: Animated Typing Text -->
+                <div class="right-side">
+                    <h1 id="typing-text"></h1>
+                </div>
+            
+            </div>
+        </div>
+
+        <script>
+             const text = "We care about your journey, We care about your experience. Share your story with us.";
+             let index = 0;
+             function typeWriter() {
+                 if (index < text.length) {
+                     document.getElementById("typing-text").innerHTML += text.charAt(index);
+                     index++;
+                     setTimeout(typeWriter, 60);
+                 }
+             }
+             window.onload = typeWriter;
+        </script>
+
+
+{% endblock %}
+

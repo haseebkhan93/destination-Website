@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Destinations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'details.css' %}" />
+<link rel="stylesheet" href="{% static 'navbar.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+  {% include "navbar.html" %}
+
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h2 class="destination-name">{{ destinations.name }}</h2>
+    <img src="{{ destinations.image_url }}" alt="{{ destinations.name }}" class="destination-image" />
+    
+    <div class="destination-description">
+      <p>{{ destinations.detail | safe }}</p>
+      <a href="/destination/" class="back-link">← Back to Destinations</a>
+    </div>
+  </main>
+
+{% endblock %}
+
+

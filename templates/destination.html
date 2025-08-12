@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Destinations{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'destination.css' %}" />
+<link rel="stylesheet" href="{% static 'navbar.css' %}" />
+{% endblock %}
+
+{% block content %}
+
+  {% include "navbar.html" %}
+
+
+  <section class="destination-section">
+    <h1>Top Destinations</h1>
+    <div class="searchForm">
+        <form method="GET" action="{% url 'destination' %}">
+            <input type="text" class="form-control" name="search" placeholder="Search destinations..." />
+            <br><button type="submit" class="btn btn-primary">Search</button>
+            {% if search_querie %}
+            <a href="{% url 'destination' %}" class="btn btn-secondary">Back</a>
+            {% else %}
+                {% if user.is_authenticated %}
+                    <a href="{% url 'country_form' %}" class="btn btn-secondary" title="Add a New Location">+</a>
+                {% else %}
+                    <!-- Guest click triggers modal -->
+                    <button type="button" class="btn btn-secondary" title="Login required" onclick="showLoginPopup()">+</button>
+                {% endif %}
+            {% endif %}
+        </form>
+    </div>
+    <div class="destination-grid">
+      {% for i in destination %}
+      <a href="/destination/{{i.slug_feild}}" class="card-link">
+        <div class="card">
+          <img src="{{ i.image_url }}?w=600&q=75&auto=format" loading="lazy" alt="{{ i.name }}">
+          <div class="card-info">
+            <h2>{{i.name}}</h2>
+            <p>{{i.description}}</p>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div> 
+  </section>
+  <div class="container">
+    <nav aria-label="Page navigation example">
+      <ul class="pagination">
+        {% if destination.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ destination.previous_page_number }}">Previous</a></li>
+        {% endif %}
+
+        <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+        <li class="page-item"><a class="page-link" href="?page=2">2</a></li>
+        <li class="page-item"><a class="page-link" href="?page=3">3</a></li>
+      
+        {% if destination.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ destination.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+  <div id="loginPopup" class="popup-overlay" style="display: none;">
+      <div class="popup-box">
+        <p>You must be logged in to use this feature.</p>
+        <a href="{% url 'auth_combined' %}?form=login" class="btn btn-primary">Login</a>
+        <button onclick="hideLoginPopup()" class="btn btn-secondary">Close</button>
+      </div>
+  </div>
+ 
+  <footer class="footer">
+    <p>© 2025 WanderWave. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showLoginPopup() {
+        document.getElementById("loginPopup").style.display = "flex";
+    }
+
+    function hideLoginPopup() {
+        document.getElementById("loginPopup").style.display = "none";
+    }
+    
+  </script>
+
+{% endblock %}
